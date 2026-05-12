@@ -1,11 +1,11 @@
-name: 🚀 Deploy aimalya
+name: 🚀 Deploy kujuba
 
 on:
   push:
     branches: [ main, dev ]
 
 env:
-  IMAGE_NAME: ${{ secrets.DOCKER_USERNAME }}/aimalya
+  IMAGE_NAME: ${{ secrets.DOCKER_USERNAME }}/kujuba
 
 jobs:
   # ── 1. Lint & Test ────────────────────────────────────────
@@ -73,7 +73,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             set -e
-            cd ~/aimalya
+            cd ~/kujuba
             echo "🔄 Pulling latest image..."
             docker compose --profile prod pull
             echo "🚀 Restarting containers..."
@@ -97,7 +97,7 @@ jobs:
           message: |
             ${{ (needs.build-and-push.result == 'success' && needs.deploy.result == 'success') && '✅ Deployed successfully!' || '❌ Deployment FAILED!' }}
 
-            📦 **Project**: aimalya
+            📦 **Project**: kujuba
             🔀 **Branch**: ${{ github.ref_name }}
             👤 **Triggered by**: ${{ github.actor }}
             🔗 **Commit**: ${{ github.sha }}

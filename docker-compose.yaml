@@ -9,8 +9,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: sakib/aimalya:latest
-    container_name: aimalya_server
+    image: sakib/kujuba:latest
+    container_name: kujuba_server
     profiles: [prod]
     restart: always
     env_file:
@@ -44,7 +44,7 @@ services:
   # ── PostgreSQL ──────────────────────────────────────────────
   db:
     image: postgres:15-alpine
-    container_name: aimalya_db
+    container_name: kujuba_db
     restart: always
     profiles: [prod, dev]
     ports:
@@ -66,7 +66,7 @@ services:
   # ── Redis ───────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
-    container_name: aimalya_redis
+    container_name: kujuba_redis
     restart: always
     profiles: [prod, dev]
     ports:
@@ -82,7 +82,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: aimalya_db_setup
+    container_name: kujuba_db_setup
     profiles: [dev]
     env_file:
       - path: .env
